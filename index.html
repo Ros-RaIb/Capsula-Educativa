@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Capsule: Family & Friends</title>
+<style>
+body {
+  font-family: Arial;
+  background: #eef7ff;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 700px;
+  margin: auto;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+h1 { color: #2c3e50; }
+.section {
+  margin-top: 20px;
+  padding: 15px;
+  border-top: 2px solid #ddd;
+}
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  border: none;
+  border-radius: 10px;
+  background: #3498db;
+  color: white;
+  cursor: pointer;
+}
+button:hover { background: #2980b9; }
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>👨‍👩‍👧 Describing Family & Friends</h1>
+
+<!-- SECTION 1 -->
+<div class="section">
+<h2>📘 1. Learn</h2>
+
+<p><strong>We use:</strong></p>
+<p>👉 This is my + person</p>
+<p>👉 He/She is + adjective</p>
+
+<p><strong>Examples:</strong></p>
+<p>This is my mother. She is kind.</p>
+<p>This is my friend. He is funny.</p>
+
+<button onclick="showSection('practice')">Next ▶</button>
+</div>
+
+<!-- SECTION 2 -->
+<div id="practice" class="section hidden">
+<h2>🎯 2. Practice</h2>
+
+<p>Complete:</p>
+<p>This is my ______.</p>
+<p>She is ______.</p>
+
+<button onclick="alert('Say it aloud!')">🎤 Speak now</button>
+
+<button onclick="showSection('game')">Next ▶</button>
+</div>
+
+<!-- SECTION 3 -->
+<div id="game" class="section hidden">
+<h2>🎮 3. Choose</h2>
+
+<p>Who is she?</p>
+<p>👉 She is my sister.</p>
+
+<button onclick="check(true)">Sister</button>
+<button onclick="check(false)">Friend</button>
+
+<p id="result"></p>
+
+<button onclick="showSection('speak')">Next ▶</button>
+</div>
+
+<!-- SECTION 4 -->
+<div id="speak" class="section hidden">
+<h2>🎤 4. Speak Challenge</h2>
+
+<p>Talk about a family member:</p>
+<p><strong>“This is my ______. He/She is ______.”</strong></p>
+
+<button onclick="startTimer()">Start 15 sec</button>
+<p id="timer"></p>
+
+<button onclick="showSection('final')">Finish ▶</button>
+</div>
+
+<!-- SECTION 5 -->
+<div id="final" class="section hidden">
+<h2>🏁 5. Final Task</h2>
+
+<p>Speak for 20 seconds:</p>
+<p>👉 Describe your best friend</p>
+
+<button onclick="startTimer2()">Start</button>
+<p id="timer2"></p>
+
+<p>👏 Great job!</p>
+</div>
+
+</div>
+
+<script>
+function showSection(id) {
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function check(correct) {
+  let result = document.getElementById("result");
+  if(correct){
+    result.innerHTML = "✅ Correct!";
+  } else {
+    result.innerHTML = "❌ Try again!";
+  }
+}
+
+function startTimer() {
+  let time = 15;
+  let el = document.getElementById("timer");
+  el.innerHTML = time;
+
+  let interval = setInterval(()=>{
+    time--;
+    el.innerHTML = time;
+    if(time <= 0){
+      clearInterval(interval);
+      el.innerHTML = "⏰ Time!";
+    }
+  },1000);
+}
+
+function startTimer2() {
+  let time = 20;
+  let el = document.getElementById("timer2");
+  el.innerHTML = time;
+
+  let interval = setInterval(()=>{
+    time--;
+    el.innerHTML = time;
+    if(time <= 0){
+      clearInterval(interval);
+      el.innerHTML = "⏰ Time!";
+    }
+  },1000);
+}
+</script>
+
+</body>
+</html>
